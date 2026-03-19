@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prasad Sangale — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@300;400;500;700&family=Barlow:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#060810; --surface:#0c0f1a; --card:#10141f;
+  --border:#1a1f30; --border2:#242840;
+  --cyan:#00d4ff; --green:#00ff88; --orange:#ff6b35; --red:#ff3366;
+  --text:#e0e8ff; --muted:#4a5580; --muted2:#2a3050;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Barlow',sans-serif;font-weight:300;overflow-x:hidden;cursor:none;}
+.cursor{width:8px;height:8px;background:var(--cyan);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;box-shadow:0 0 10px var(--cyan);}
+.cursor-ring{width:32px;height:32px;border:1px solid rgba(0,212,255,0.4);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;transition:all 0.15s ease;}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 80% 60% at 20% 20%,rgba(0,212,255,0.04) 0%,transparent 60%),radial-gradient(ellipse 60% 80% at 80% 80%,rgba(0,255,136,0.03) 0%,transparent 50%),repeating-linear-gradient(0deg,transparent,transparent 60px,rgba(0,212,255,0.015) 60px,rgba(0,212,255,0.015) 61px),repeating-linear-gradient(90deg,transparent,transparent 60px,rgba(0,212,255,0.015) 60px,rgba(0,212,255,0.015) 61px);pointer-events:none;z-index:0;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.25rem 3rem;background:rgba(6,8,16,0.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);animation:fadeDown 0.6s ease both;}
+.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:0.15em;color:var(--cyan);text-shadow:0 0 20px rgba(0,212,255,0.4);text-decoration:none;}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--muted);text-decoration:none;letter-spacing:0.1em;transition:color 0.2s;}
+.nav-links a:hover{color:var(--cyan);}
+.nav-status{display:flex;align-items:center;gap:0.5rem;font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--green);letter-spacing:0.1em;}
+.status-dot{width:6px;height:6px;background:var(--green);border-radius:50%;animation:blink 2s ease-in-out infinite;}
+
+section{position:relative;z-index:1;}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;padding:8rem 3rem 4rem;max-width:1200px;margin:0 auto;}
+.hero-content{max-width:700px;}
+.hero-tag{font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--cyan);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:1.5rem;display:flex;align-items:center;gap:0.75rem;animation:fadeUp 0.6s ease 0.2s both;flex-wrap:wrap;}
+.hero-tag::before{content:'';width:40px;height:1px;background:var(--cyan);flex-shrink:0;}
+.hero-name{font-family:'Bebas Neue',sans-serif;font-size:clamp(4rem,10vw,8rem);line-height:0.9;letter-spacing:0.02em;color:#fff;animation:fadeUp 0.6s ease 0.3s both;}
+.hero-name span{color:var(--cyan);}
+.hero-sub{font-family:'JetBrains Mono',monospace;font-size:0.85rem;color:var(--green);margin-top:1rem;margin-bottom:0.5rem;letter-spacing:0.05em;animation:fadeUp 0.6s ease 0.35s both;}
+.hero-title{font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:var(--muted);margin-bottom:2rem;letter-spacing:0.05em;animation:fadeUp 0.6s ease 0.4s both;}
+.hero-desc{font-size:1.05rem;line-height:1.8;color:var(--muted);max-width:520px;margin-bottom:2.5rem;animation:fadeUp 0.6s ease 0.5s both;}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;animation:fadeUp 0.6s ease 0.6s both;}
+.btn-primary{padding:0.85rem 2rem;background:var(--cyan);color:#000;font-family:'JetBrains Mono',monospace;font-size:0.75rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;border-radius:6px;transition:all 0.2s;box-shadow:0 4px 20px rgba(0,212,255,0.3);}
+.btn-primary:hover{background:#20e4ff;box-shadow:0 4px 30px rgba(0,212,255,0.5);transform:translateY(-2px);}
+.btn-secondary{padding:0.85rem 2rem;background:none;border:1px solid var(--border2);color:var(--text);font-family:'JetBrains Mono',monospace;font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;border-radius:6px;transition:all 0.2s;}
+.btn-secondary:hover{border-color:var(--cyan);color:var(--cyan);}
+.hero-stats{position:absolute;right:3rem;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:2rem;animation:fadeLeft 0.6s ease 0.7s both;}
+.stat-item{text-align:right;}
+.stat-num{font-family:'Bebas Neue',sans-serif;font-size:2.5rem;color:var(--cyan);text-shadow:0 0 20px rgba(0,212,255,0.4);line-height:1;}
+.stat-label{font-family:'JetBrains Mono',monospace;font-size:0.6rem;color:var(--muted);letter-spacing:0.15em;text-transform:uppercase;}
+
+/* SECTIONS */
+.section-wrap{max-width:1200px;margin:0 auto;padding:6rem 3rem;}
+.section-tag{font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--cyan);letter-spacing:0.2em;text-transform:uppercase;margin-bottom:0.75rem;display:flex;align-items:center;gap:0.75rem;}
+.section-tag::before{content:'';width:30px;height:1px;background:var(--cyan);}
+.section-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,5vw,4rem);line-height:1;color:#fff;letter-spacing:0.02em;margin-bottom:3rem;}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;}
+.about-text p{font-size:1rem;line-height:1.9;color:var(--muted);margin-bottom:1.5rem;}
+.about-text p strong{color:var(--text);font-weight:600;}
+.about-text p span{color:var(--cyan);}
+.about-info{display:flex;flex-direction:column;gap:0.75rem;}
+.info-row{display:flex;align-items:flex-start;gap:1rem;padding:0.75rem 1rem;background:var(--card);border:1px solid var(--border);border-radius:8px;transition:border-color 0.2s;}
+.info-row:hover{border-color:var(--border2);}
+.info-key{font-family:'JetBrains Mono',monospace;font-size:0.6rem;color:var(--cyan);letter-spacing:0.1em;min-width:80px;margin-top:2px;}
+.info-val{font-size:0.82rem;color:var(--text);line-height:1.5;}
+
+/* SKILLS */
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+.skill-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;transition:all 0.2s;position:relative;overflow:hidden;}
+.skill-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;opacity:0;transition:opacity 0.2s;}
+.skill-card:hover{border-color:var(--border2);transform:translateY(-4px);}
+.skill-card:hover::before{opacity:1;}
+.skill-card.py::before{background:var(--cyan);}
+.skill-card.cpp::before{background:var(--orange);}
+.skill-card.ds::before{background:var(--green);}
+.skill-card.web::before{background:#a78bfa;}
+.skill-card.tools::before{background:var(--red);}
+.skill-card.fin::before{background:#fbbf24;}
+.skill-icon{font-size:1.5rem;margin-bottom:0.75rem;}
+.skill-name{font-family:'JetBrains Mono',monospace;font-size:0.8rem;color:var(--text);font-weight:500;margin-bottom:0.75rem;letter-spacing:0.05em;}
+.skill-tags{display:flex;flex-wrap:wrap;gap:0.4rem;}
+.skill-tag{font-family:'JetBrains Mono',monospace;font-size:0.6rem;padding:0.2rem 0.5rem;border-radius:4px;letter-spacing:0.05em;}
+.cy{background:rgba(0,212,255,0.08);color:var(--cyan);border:1px solid rgba(0,212,255,0.15);}
+.gr{background:rgba(0,255,136,0.08);color:var(--green);border:1px solid rgba(0,255,136,0.15);}
+.or{background:rgba(255,107,53,0.08);color:var(--orange);border:1px solid rgba(255,107,53,0.15);}
+.pu{background:rgba(167,139,250,0.08);color:#a78bfa;border:1px solid rgba(167,139,250,0.15);}
+.ye{background:rgba(251,191,36,0.08);color:#fbbf24;border:1px solid rgba(251,191,36,0.15);}
+
+/* PROJECTS */
+.projects-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;}
+.project-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.75rem;transition:all 0.2s;position:relative;overflow:hidden;text-decoration:none;display:block;}
+.project-card:hover{border-color:var(--cyan);transform:translateY(-4px);box-shadow:0 10px 40px rgba(0,212,255,0.1);}
+.project-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1rem;}
+.project-icon{font-size:1.5rem;}
+.project-links{display:flex;gap:0.5rem;}
+.proj-link{font-family:'JetBrains Mono',monospace;font-size:0.6rem;padding:0.25rem 0.6rem;border:1px solid var(--border2);border-radius:4px;color:var(--muted);text-decoration:none;transition:all 0.15s;}
+.proj-link:hover{border-color:var(--cyan);color:var(--cyan);}
+.project-name{font-family:'JetBrains Mono',monospace;font-size:0.95rem;color:var(--text);font-weight:500;margin-bottom:0.5rem;letter-spacing:0.03em;}
+.project-desc{font-size:0.85rem;color:var(--muted);line-height:1.7;margin-bottom:1rem;}
+.project-stack{display:flex;flex-wrap:wrap;gap:0.4rem;}
+.stack-tag{font-family:'JetBrains Mono',monospace;font-size:0.58rem;padding:0.2rem 0.5rem;background:rgba(0,212,255,0.06);border:1px solid rgba(0,212,255,0.12);color:var(--cyan);border-radius:4px;}
+
+/* ACHIEVEMENTS */
+.ach-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;}
+.ach-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1.25rem;text-align:center;transition:border-color 0.2s;}
+.ach-card:hover{border-color:var(--border2);}
+.ach-num{font-family:'Bebas Neue',sans-serif;font-size:2.2rem;color:var(--cyan);text-shadow:0 0 15px rgba(0,212,255,0.3);line-height:1;}
+.ach-label{font-family:'JetBrains Mono',monospace;font-size:0.62rem;color:var(--muted);letter-spacing:0.1em;margin-top:0.4rem;}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;}
+.contact-text p{font-size:1rem;line-height:1.9;color:var(--muted);margin-bottom:1.5rem;}
+.contact-links{display:flex;flex-direction:column;gap:1rem;}
+.contact-link{display:flex;align-items:center;gap:1rem;padding:1rem 1.25rem;background:var(--card);border:1px solid var(--border);border-radius:10px;text-decoration:none;transition:all 0.2s;color:var(--text);}
+.contact-link:hover{border-color:var(--cyan);transform:translateX(6px);}
+.contact-link-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
+.contact-link-text{font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--muted);letter-spacing:0.05em;}
+.contact-link-val{font-size:0.82rem;color:var(--text);margin-top:1px;}
+
+footer{border-top:1px solid var(--border);padding:2rem 3rem;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1;max-width:1200px;margin:0 auto;}
+.footer-text{font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--muted);letter-spacing:0.1em;}
+.footer-text span{color:var(--cyan);}
+
+.reveal{opacity:0;transform:translateY(30px);transition:all 0.6s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+@keyframes fadeDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeLeft{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:translateX(0)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.2}}
+
+@media(max-width:900px){
+  nav{padding:1rem 1.5rem;}
+  .hero{padding:6rem 1.5rem 4rem;}
+  .hero-stats{display:none;}
+  .section-wrap{padding:4rem 1.5rem;}
+  .about-grid,.contact-grid{grid-template-columns:1fr;gap:2rem;}
+  .skills-grid{grid-template-columns:repeat(2,1fr);}
+  .projects-grid,.ach-grid{grid-template-columns:1fr;}
+  footer{flex-direction:column;gap:1rem;text-align:center;}
+  .nav-links{display:none;}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav>
+  <a href="#" class="nav-logo">PS</a>
+  <ul class="nav-links">
+    <li><a href="#about">about</a></li>
+    <li><a href="#skills">skills</a></li>
+    <li><a href="#projects">projects</a></li>
+    <li><a href="#contact">contact</a></li>
+  </ul>
+  <div class="nav-status">
+    <div class="status-dot"></div>
+    OPEN TO INTERNSHIPS
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-tag">BTech AI&DS @ DYPIT (SPPU) · BS Data Science @ IIT Madras</div>
+    <h1 class="hero-name">PRASAD<br><span>SANGALE</span></h1>
+    <p class="hero-sub">AI/ML & DS Enthusiast 🤖 | DSA in C++ & Python 🐍</p>
+    <p class="hero-title">> Projects in Python & HTML | MHT-CET 93 Percentile</p>
+    <p class="hero-desc">
+      Pursuing BTech in AI & Data Science at DYPIT Pune (SPPU)
+      and simultaneously BS in Data Science at IIT Madras.
+      Building real-world ML and finance projects.
+      Interested in HFT & Investment Banking.
+    </p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn-primary">View Projects</a>
+      <a href="#contact" class="btn-secondary">Contact Me</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-num">93</div>
+      <div class="stat-label">MHT-CET Percentile</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">4+</div>
+      <div class="stat-label">GitHub Projects</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">500+</div>
+      <div class="stat-label">LinkedIn Connections</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-wrap">
+    <div class="section-tag reveal">About Me</div>
+    <h2 class="section-title reveal">WHO I AM</h2>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>
+          I'm <strong>Prasad Sangale</strong>, pursuing
+          <span>BTech in AI & Data Science</span> at
+          <strong>Dr. D.Y. Patil Institute of Technology, Pimpri, Pune (SPPU)</strong>
+          and simultaneously <span>BS in Data Science</span> at
+          <strong>IIT Madras</strong>.
+        </p>
+        <p>
+          I build projects in <span>Python</span> (ML, data analysis, automation)
+          and <span>HTML/CSS/JS</span> (web apps, dashboards).
+          My focus areas are AI/ML, Deep Learning, and
+          data-driven Financial systems.
+        </p>
+        <p>
+          Outside academics I grind DSA in C++ and Python on LeetCode
+          and HackerRank daily. I'm passionate about
+          <span>High-Frequency Trading</span> and
+          <span>Investment Banking</span> analytics.
+        </p>
+      </div>
+      <div class="about-info reveal">
+        <div class="info-row">
+          <span class="info-key">BTech</span>
+          <span class="info-val">DYPIT, Pimpri, Pune (SPPU) · AI & Data Science · 2025–2029 · Grade A++</span>
+        </div>
+        <div class="info-row">
+          <span class="info-key">BS</span>
+          <span class="info-val">IIT Madras · Data Science & Applications · 2026–2030</span>
+        </div>
+        <div class="info-row">
+          <span class="info-key">12th HSC</span>
+          <span class="info-val">Spectrum Nashik · PCM · 2023–2025</span>
+        </div>
+        <div class="info-row">
+          <span class="info-key">10th SSC</span>
+          <span class="info-val">87.8% · Science & Tech 94 Marks</span>
+        </div>
+        <div class="info-row">
+          <span class="info-key">MHT-CET</span>
+          <span class="info-val" style="color:var(--green)">93 Percentile · Chemistry 97.36 Percentile</span>
+        </div>
+        <div class="info-row">
+          <span class="info-key">CHESS</span>
+          <span class="info-val">1300+ Rapid Elo · 1600+ Puzzle Elo · 1300+ games played</span>
+        </div>
+        <div class="info-row">
+          <span class="info-key">LOCATION</span>
+          <span class="info-val">Pune District, Maharashtra, India</span>
+        </div>
+        <div class="info-row">
+          <span class="info-key">EMAIL</span>
+          <span class="info-val">prasadsangale18@gmail.com</span>
+        </div>
+        <div class="info-row">
+          <span class="info-key">STATUS</span>
+          <span class="info-val" style="color:var(--green)">Open to Internships ✓</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="section-wrap" style="padding-top:0;">
+    <div class="section-tag reveal">Highlights</div>
+    <h2 class="section-title reveal">ACHIEVEMENTS</h2>
+    <div class="ach-grid">
+      <div class="ach-card reveal">
+        <div class="ach-num">93</div>
+        <div class="ach-label">MHT-CET Percentile 2025</div>
+      </div>
+      <div class="ach-card reveal">
+        <div class="ach-num">97.36</div>
+        <div class="ach-label">Chemistry Percentile</div>
+      </div>
+      <div class="ach-card reveal">
+        <div class="ach-num">A++</div>
+        <div class="ach-label">DYPIT BTech Grade</div>
+      </div>
+      <div class="ach-card reveal">
+        <div class="ach-num">1600+</div>
+        <div class="ach-label">Chess Puzzle Elo</div>
+      </div>
+      <div class="ach-card reveal">
+        <div class="ach-num">500+</div>
+        <div class="ach-label">LinkedIn Connections</div>
+      </div>
+      <div class="ach-card reveal">
+        <div class="ach-num">2</div>
+        <div class="ach-label">Colleges Simultaneously</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-wrap">
+    <div class="section-tag reveal">Technical Skills</div>
+    <h2 class="section-title reveal">WHAT I KNOW</h2>
+    <div class="skills-grid">
+      <div class="skill-card py reveal">
+        <div class="skill-icon">🐍</div>
+        <div class="skill-name">Python</div>
+        <div class="skill-tags">
+          <span class="skill-tag cy">NumPy</span>
+          <span class="skill-tag cy">Pandas</span>
+          <span class="skill-tag cy">Scikit-learn</span>
+          <span class="skill-tag cy">Matplotlib</span>
+          <span class="skill-tag cy">yFinance</span>
+        </div>
+      </div>
+      <div class="skill-card cpp reveal">
+        <div class="skill-icon">⚡</div>
+        <div class="skill-name">C++ (DSA)</div>
+        <div class="skill-tags">
+          <span class="skill-tag or">STL</span>
+          <span class="skill-tag or">Vectors</span>
+          <span class="skill-tag or">Maps</span>
+          <span class="skill-tag or">Algorithms</span>
+        </div>
+      </div>
+      <div class="skill-card ds reveal">
+        <div class="skill-icon">🤖</div>
+        <div class="skill-name">AI / ML / DS</div>
+        <div class="skill-tags">
+          <span class="skill-tag gr">Linear Regression</span>
+          <span class="skill-tag gr">Classification</span>
+          <span class="skill-tag gr">EDA</span>
+          <span class="skill-tag gr">Feature Eng.</span>
+        </div>
+      </div>
+      <div class="skill-card web reveal">
+        <div class="skill-icon">🌐</div>
+        <div class="skill-name">Web (HTML/CSS/JS)</div>
+        <div class="skill-tags">
+          <span class="skill-tag pu">HTML5</span>
+          <span class="skill-tag pu">CSS3</span>
+          <span class="skill-tag pu">JavaScript</span>
+          <span class="skill-tag pu">GitHub Pages</span>
+        </div>
+      </div>
+      <div class="skill-card tools reveal">
+        <div class="skill-icon">🛠️</div>
+        <div class="skill-name">Tools</div>
+        <div class="skill-tags">
+          <span class="skill-tag cy">Git</span>
+          <span class="skill-tag cy">GitHub</span>
+          <span class="skill-tag cy">VS Code</span>
+          <span class="skill-tag cy">Jupyter</span>
+        </div>
+      </div>
+      <div class="skill-card fin reveal">
+        <div class="skill-icon">📈</div>
+        <div class="skill-name">Finance / HFT</div>
+        <div class="skill-tags">
+          <span class="skill-tag ye">Moving Avg.</span>
+          <span class="skill-tag ye">Volatility</span>
+          <span class="skill-tag ye">Order Books</span>
+          <span class="skill-tag ye">Market Data</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-wrap">
+    <div class="section-tag reveal">Work</div>
+    <h2 class="section-title reveal">PROJECTS</h2>
+    <div class="projects-grid">
+      <div class="project-card reveal">
+        <div class="project-top">
+          <div class="project-icon">📈</div>
+          <div class="project-links">
+            <a href="https://github.com/PrasadSangale18" target="_blank" class="proj-link">GitHub</a>
+          </div>
+        </div>
+        <div class="project-name">Stock Price Predictor</div>
+        <div class="project-desc">ML model predicting stock prices using historical data, moving averages, volatility and lag features. Evaluated with MSE, RMSE, R².</div>
+        <div class="project-stack">
+          <span class="stack-tag">Python</span>
+          <span class="stack-tag">Scikit-learn</span>
+          <span class="stack-tag">Pandas</span>
+          <span class="stack-tag">yFinance</span>
+        </div>
+      </div>
+      <div class="project-card reveal">
+        <div class="project-top">
+          <div class="project-icon">💰</div>
+          <div class="project-links">
+            <a href="https://prasadsangale18.github.io/Crypto-Price-Dashboard-/" target="_blank" class="proj-link">Live</a>
+            <a href="https://github.com/PrasadSangale18/Crypto-Price-Dashboard-" target="_blank" class="proj-link">GitHub</a>
+          </div>
+        </div>
+        <div class="project-name">Crypto Price Dashboard</div>
+        <div class="project-desc">Real-time crypto dashboard using CoinGecko API. Live BTC/ETH/SOL/BNB/XRP prices, MA7/MA14 charts, volume analysis, auto-refresh.</div>
+        <div class="project-stack">
+          <span class="stack-tag">HTML/CSS/JS</span>
+          <span class="stack-tag">Chart.js</span>
+          <span class="stack-tag">CoinGecko API</span>
+        </div>
+      </div>
+      <div class="project-card reveal">
+        <div class="project-top">
+          <div class="project-icon">🔐</div>
+          <div class="project-links">
+            <a href="https://prasadsangale18.github.io/Password-Generator-/" target="_blank" class="proj-link">Live</a>
+            <a href="https://github.com/PrasadSangale18/Password-Generator-" target="_blank" class="proj-link">GitHub</a>
+          </div>
+        </div>
+        <div class="project-name">Password Generator</div>
+        <div class="project-desc">CLI + web app for generating strong passwords with length control, character toggles, and a built-in strength checker. Zero dependencies.</div>
+        <div class="project-stack">
+          <span class="stack-tag">Python</span>
+          <span class="stack-tag">HTML/CSS/JS</span>
+        </div>
+      </div>
+      <div class="project-card reveal">
+        <div class="project-top">
+          <div class="project-icon">🧮</div>
+          <div class="project-links">
+            <a href="https://github.com/PrasadSangale18/Calculator" target="_blank" class="proj-link">GitHub</a>
+          </div>
+        </div>
+        <div class="project-name">Scientific Calculator</div>
+        <div class="project-desc">Full-featured scientific calculator with trig functions, logarithms, factorial, memory, history panel, and full keyboard support.</div>
+        <div class="project-stack">
+          <span class="stack-tag">HTML</span>
+          <span class="stack-tag">CSS</span>
+          <span class="stack-tag">JavaScript</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-wrap">
+    <div class="section-tag reveal">Get In Touch</div>
+    <h2 class="section-title reveal">CONTACT</h2>
+    <div class="contact-grid">
+      <div class="contact-text reveal">
+        <p>
+          Looking for <strong style="color:var(--text)">internship opportunities</strong>
+          in AI/ML, Data Science, and Finance/HFT domains.
+        </p>
+        <p>
+          Whether you want to collaborate on a project,
+          discuss opportunities, or talk
+          <span style="color:var(--cyan)">algorithms and markets</span>
+          — feel free to reach out!
+        </p>
+      </div>
+      <div class="contact-links reveal">
+        <a href="https://github.com/PrasadSangale18" target="_blank" class="contact-link">
+          <div class="contact-link-icon">⚙️</div>
+          <div>
+            <div class="contact-link-text">GITHUB</div>
+            <div class="contact-link-val">github.com/PrasadSangale18</div>
+          </div>
+        </a>
+        <a href="https://linkedin.com/in/prasadsangale" target="_blank" class="contact-link">
+          <div class="contact-link-icon">💼</div>
+          <div>
+            <div class="contact-link-text">LINKEDIN</div>
+            <div class="contact-link-val">linkedin.com/in/prasadsangale</div>
+          </div>
+        </a>
+        <a href="mailto:prasadsangale18@gmail.com" class="contact-link">
+          <div class="contact-link-icon">✉️</div>
+          <div>
+            <div class="contact-link-text">EMAIL</div>
+            <div class="contact-link-val">prasadsangale18@gmail.com</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-text">© 2025 <span>Prasad Sangale</span> — Built with HTML/CSS/JS</div>
+  <div class="footer-text">DYPIT Pune · IIT Madras · <span>Open to Internships</span></div>
+</footer>
+
+<script>
+var cursor=document.getElementById('cursor');
+var ring=document.getElementById('cursorRing');
+var mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',function(e){
+  mx=e.clientX;my=e.clientY;
+  cursor.style.left=(mx-4)+'px';cursor.style.top=(my-4)+'px';
+});
+setInterval(function(){
+  rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;
+  ring.style.left=(rx-16)+'px';ring.style.top=(ry-16)+'px';
+},16);
+var reveals=document.querySelectorAll('.reveal');
+var obs=new IntersectionObserver(function(entries){
+  entries.forEach(function(e){if(e.isIntersecting)e.target.classList.add('visible');});
+},{threshold:0.1});
+reveals.forEach(function(el){obs.observe(el);});
+</script>
+</body>
+</html>
